@@ -1,4 +1,4 @@
-# VibeX Audio Studio 2.3
+# VibeX Audio Studio 2.4
 
 ## Setup
 Upload all files to GitHub Pages (HTTPS) or serve this directory locally. The standalone HTML is also supplied separately. Chrome/Edge may offer PWA Install. The SW caches the app shell; MP3 export still requires a working lamejs encoder (CDN or a locally supplied lame.min.js).
@@ -13,3 +13,9 @@ Upload all files to GitHub Pages (HTTPS) or serve this directory locally. The st
 
 ## Checks
 Chromium document smoke test: shelf preview, SVG pause, manual and auto BPM matching, fade envelope/scaling, drag ghost/drop, compact binary generation and reloading, desktop/mobile viewport fit passed. Generated sample project: 2,872,478 bytes vs 7,654,699 bytes equivalent Base64 Float32 payload (approx. 62.5% smaller). Navigation to local origins was blocked by the test environment, so actual IndexedDB refresh/recovery, real download, PWA installation, and MP3 encoding were not verified. Actual large projects and mobile touch require user testing.
+
+## 2.4 mobile and link previews
+- Mobile-only layout: centered empty state, responsive header, centered playback, touch-friendly controls, accessible effects drawer and More menu shortcuts for Advanced FX, Install and Master volume. Desktop layout and existing audio/recovery logic retained.
+- OG metadata, share-preview.png (1200×630), favicon.ico, Apple touch icon. No WhatsApp number or contact button.
+- IMPORTANT: Exact deployed Pages URL was not provided. For reliable WhatsApp scraping, set absolute OG image and page URL before uploading. Run `python configure_share.py https://YOUR-PUBLIC-SITE/REPO/` or manually change `og:image` and `twitter:image` to the full HTTPS URL of share-preview.png and add `og:url` to the head. Default relative URLs may not be accepted by every scraper. Upload ALL files to the same Pages directory. Existing cached link previews may take time to refresh.
+- Service worker cache updated to 2.4; IndexedDB recovery name unchanged to preserve sessions on the same URL.
