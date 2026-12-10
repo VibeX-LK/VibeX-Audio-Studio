@@ -53,3 +53,8 @@ Chromium document smoke test: shelf preview, SVG pause, manual and auto BPM matc
 
 ### Verified in this build
 Actual Chromium touch-input emulation (CDP), with four built-in demo tracks: 780x320 and 844x390 landscape 3 fully visible rows; 1190x520 forced landscape 4; 390x740 portrait 4; 1366x768 desktop 4. Page scroll extent zero, mobile Fit seek, panel expand/collapse, track settings dialog, waveform range selection and two-finger zoom passed in all four mobile test viewports. Desktop baseline: mobile mode off, 72px rows, 170px labels; no JS page errors in these tests. Local HTTP navigation was blocked by the test environment, so these tests used document loading, not a deployed Pages URL. Live GitHub deployment, PWA installation, service worker updates and physical iOS/Android behavior were not verified. Existing audio engine is retained; no full regression of every audio effect or MP3 encoder was run.
+
+## 2.8 — Adjustable workspace
+- Timeline navigation bar: track-height icon opens Auto / 40 / 52 / 60 / 72 / 96 px settings. Landscape limits height to fit three tracks where possible. Compact desktop rows retain level settings via the sliders icon.
+- Up arrow on project bar hides upper editing tools; down arrow on navigation bar hides lower editing tools, navigation and clip shelf. Click the slim labelled bar to restore with animation. Header and transport stay visible. Display preferences persist locally.
+- Upload all files together; cache 2.8. Existing recovery storage and project format unchanged.

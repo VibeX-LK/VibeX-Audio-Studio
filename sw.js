@@ -1,5 +1,5 @@
-const CACHE='vibex-audio-2.7.0';
-const ASSETS=['./index.html','./mobile-update.html','./manifest.webmanifest','./manifest.webmanifest?v=2.7','./icon-192.png','./icon-512.png','./favicon.ico','./share-preview.png','./version.json'];
+const CACHE='vibex-audio-2.8.0';
+const ASSETS=['./index.html','./mobile-update.html','./manifest.webmanifest','./manifest.webmanifest?v=2.8','./icon-192.png','./icon-512.png','./favicon.ico','./share-preview.png','./version.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('vibex-audio-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;let u=new URL(e.request.url);if(!u.href.startsWith(self.registration.scope))return;
