@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "VibeX Audio Studio",
-  "short_name": "VibeX Audio",
+  "short_name": "VibeX Audio Studio",
   "description": "Multitrack audio editing and mixing studio",
   "start_url": "./index.html",
   "scope": "./",

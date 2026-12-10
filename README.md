@@ -1,3 +1,18 @@
+# VibeX Audio Studio 2.6 — Mobile touch and landscape correction
+
+Upload every file from this ZIP to the existing GitHub Pages repository, replacing the previous copies. The header now shows **2.6** on mobile; use it to check that the updated build is loaded. Save a project backup before upgrading. On iOS, open the updated public URL in Safari, then use Share → Add to Home Screen. If a previously installed shortcut retains its old name, remove only that shortcut and recreate it after backing up the project. Both manifest names and the Apple home-screen title are `VibeX Audio Studio`; the OS may truncate the displayed label, and its Add to Home Screen dialog remains editable.
+
+## Mobile controls
+- Entire left track control panel is minimized by default; tap the `›` in the ruler to expand, `‹` to minimize. Tap a numbered track button (or sliders in expanded mode) to see BPM, Mute, Solo, Volume and Pan.
+- Drag a waveform to select, its title to move, and its edge handles to trim/restore. Drag on a blank lane horizontally to navigate (seek at Fit; pan when zoomed), vertically to move between track pages. Drag the ruler to seek. Pinch with two fingers within the timeline to zoom. Page scroll and native tap zoom are suppressed in the mobile workspace; FX and dialog content can scroll when necessary.
+- At Fit (1×), the navigation slider seeks through the audio. Above 1× it pans the timeline. Mobile +/- zoom changes in 1.25× steps.
+- Landscape track height is calculated from available timeline height. Three rows appear at once when at least three tracks exist and the tested viewport has adequate space. Portrait and desktop retain 72px rows.
+- Updated service-worker cache version, versioned manifest URL, explicit iOS standalone metadata. The app's identity and project storage schema remain unchanged.
+
+## Verification
+Chromium via Playwright, touch-enabled iPhone UA emulation: 780×320: 3 tracks (31px); 844×390: 3 (54px); 1190×520: 4 (54px); 390×740: 4 (72px); 1366×768 desktop: 4 (72px). No document overflow on these viewports. Actual Chromium touch input tested selection, clip move, edge trim, pinch (1× → 1.667×, unchanged clip positions), vertical lane swipe, navigation slider at Fit, panel toggle, track controls, repeated Fit taps (viewport scale 1, no scroll) and portrait rotation. No JavaScript page errors in these tests. The test environment blocked local HTTP navigation; PWA cache activation, install name on a physical iPhone, real Safari and refresh recovery were not verified in this release. MP3 encoding not reverified. Previous editing algorithms and project data format were retained.
+
+## Earlier documentation
 # VibeX Audio Studio 2.4
 
 ## Setup
@@ -19,3 +34,22 @@ Chromium document smoke test: shelf preview, SVG pause, manual and auto BPM matc
 - OG metadata, share-preview.png (1200×630), favicon.ico, Apple touch icon. No WhatsApp number or contact button.
 - IMPORTANT: Exact deployed Pages URL was not provided. For reliable WhatsApp scraping, set absolute OG image and page URL before uploading. Run `python configure_share.py https://YOUR-PUBLIC-SITE/REPO/` or manually change `og:image` and `twitter:image` to the full HTTPS URL of share-preview.png and add `og:url` to the head. Default relative URLs may not be accepted by every scraper. Upload ALL files to the same Pages directory. Existing cached link previews may take time to refresh.
 - Service worker cache updated to 2.4; IndexedDB recovery name unchanged to preserve sessions on the same URL.
+
+
+## 2.5 mobile update
+- Landscape: compact controls and adaptive track heights, three rows when timeline height permits. Portrait and desktop retain 72px track height.
+- Touch: pinch to zoom around finger midpoint; single-finger clip editing retained.
+- Mobile VOL/PAN hidden by default; use sliders icon beside M/S to open track controls. Mixer unchanged.
+- Full installed name and short name: VibeX Audio Studio. Existing home screen labels may need reinstalling or renaming.
+- PWA cache version 2.5.0. Existing recovery database retained.
+
+## 2.7 mobile touch repair — deployment and verification
+1. Save a project backup before updating. Replace **all** files in the existing GitHub Pages publishing directory (do not upload the ZIP itself or nest the files in another folder). Wait for the Pages deployment to finish.
+2. Open the same site address with `mobile-update.html?v=27` appended to its directory URL, e.g. `https://YOUR-SITE/REPO/mobile-update.html?v=27`. This is a direct new entry that forces mobile layout and shares the same recovery database name as the original directory/index.html. It does not delete browser data. Do not keep both tabs editing at once.
+3. Confirm the visible **2.7** badge. More > Display layout > Mobile (force) is a manual override; Auto detect restores automatic mode. More shows detected layout and viewport dimensions. `version.json` reports the uploaded build version. If the direct path is 404, the files have not reached that Pages directory. If it is old, check your publishing branch/path and completed deployment.
+4. Fit (1x) navigation slider scrubs the playhead; after zoom it pans. Touch hit-testing uses the actual finger coordinate so short waveforms are not mistakenly treated as clip headers. Tap the number/gear for BPM/volume/pan, or arrow to expand/collapse the label panel. Two fingers zoom only the timeline. Single/double tap must not zoom the web page. Landscape adapts row height to display three rows when at least three tracks exist and normal available viewport height permits it. More > Demo provides four test tracks (use a new/empty session or save the current project first).
+5. Manifest full/short name and Apple metadata remain `VibeX Audio Studio`. Existing shortcuts may keep old labels; iOS controls its own icon label length and suggested name. Rename the Add to Home Screen field manually if needed. Never clear browser site data unless a project backup is saved.
+6. Network-first service worker 2.7.0, versioned registration and new entry reduce stale-cache problems. If offline, an existing cached app may still load. No deployed website was changed remotely.
+
+### Verified in this build
+Actual Chromium touch-input emulation (CDP), with four built-in demo tracks: 780x320 and 844x390 landscape 3 fully visible rows; 1190x520 forced landscape 4; 390x740 portrait 4; 1366x768 desktop 4. Page scroll extent zero, mobile Fit seek, panel expand/collapse, track settings dialog, waveform range selection and two-finger zoom passed in all four mobile test viewports. Desktop baseline: mobile mode off, 72px rows, 170px labels; no JS page errors in these tests. Local HTTP navigation was blocked by the test environment, so these tests used document loading, not a deployed Pages URL. Live GitHub deployment, PWA installation, service worker updates and physical iOS/Android behavior were not verified. Existing audio engine is retained; no full regression of every audio effect or MP3 encoder was run.
