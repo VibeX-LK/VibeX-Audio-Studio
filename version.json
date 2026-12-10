@@ -1,5 +1,5 @@
 {
-  "version": "2.9",
-  "build": "sound-separation",
+  "version": "3.0",
+  "build": "dj-mix",
   "name": "VibeX Audio Studio"
 }
