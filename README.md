@@ -58,3 +58,7 @@ Actual Chromium touch-input emulation (CDP), with four built-in demo tracks: 780
 - Timeline navigation bar: track-height icon opens Auto / 40 / 52 / 60 / 72 / 96 px settings. Landscape limits height to fit three tracks where possible. Compact desktop rows retain level settings via the sliders icon.
 - Up arrow on project bar hides upper editing tools; down arrow on navigation bar hides lower editing tools, navigation and clip shelf. Click the slim labelled bar to restore with animation. Header and transport stay visible. Display preferences persist locally.
 - Upload all files together; cache 2.8. Existing recovery storage and project format unchanged.
+
+
+## 2.9 Sound Separation
+Stems button in editing dock, More, and Clip Inspector. Select clip or range. AI uses SCNet from @audio/neural-separate 0.7.1 via esm.sh (internet and supported browser required; model/runtime not bundled; AI end-to-end unverified in build environment). Kick/hi-hat are approximate frequency splits of the drum stem. Quick mode is offline stereo-center / band / transient estimation, NOT AI and cannot accurately isolate instruments. Mono vocals unavailable in Quick mode. Select up to 60 seconds on mobile or 180 seconds on desktop, with a 64 MB source PCM cap. Remove/Restore, Solo, sliders, Original/Preview, Apply with Undo, or Save enabled stems to Clip Shelf. No audio upload by editor. AI dependencies are third-party and fetched on demand. See https://audio.js.org/package/neural-separate/ .
