@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
-  "build": "dj-mix",
+  "version": "3.2",
+  "build": "dj-console-settings",
   "name": "VibeX Audio Studio"
 }
