@@ -1,5 +1,5 @@
-const CACHE='vibex-audio-3.3.0';
-const ASSETS=['./index.html','./studio-33.html','./mobile-update.html','./dj.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./share-preview.png','./version.json'];
+const CACHE='vibex-audio-3.4.0';
+const ASSETS=['./index.html','./studio-33.html','./studio-34.html','./mobile-update.html','./dj.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./share-preview.png','./version.json'];
 const absolute=p=>new URL(p,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(p=>new Request(absolute(p),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('vibex-audio-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));

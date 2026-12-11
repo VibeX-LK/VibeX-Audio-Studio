@@ -96,3 +96,8 @@ Tests: JS syntax and Chromium same-document playback, stem mute, channel volume,
 - Optional: More → DJ Mix — separate browser tab, using `dj.html`. Direct URL `dj.html` also works as an independent DJ entry. Keep only one DJ console active to avoid competing session writes. For cross-tab clip assignment, open the separate tab from More and wait for it to load; the default in-page clip assignment is used if a peer is not ready. Separate tab behavior has not been verified on a deployed site.
 - Existing same-origin IndexedDB recovery keys are kept; don't clear site data. Save a project backup before replacing files. Version 3.3 appears in the editor and DJ header. Service worker caches 3.3 entry files and uses network-first navigation. An old installed app may need to be closed and reopened after the update.
 - No changes to AI model, MP3 encoder, editing algorithms or Windows build. AI stems and hardware output routing remain subject to previously stated limits.
+
+
+## 3.4 DJ keyboard shortcuts & library removal
+Use the Keys button in DJ Mix or Settings > DJ Console. Delete removes the selected DJ sound after confirmation; unload ejects a deck without deleting the library entry. Original files and normal timeline clips are untouched. DJ-only imports are removed from the shelf (editor Undo can recover them); hidden editor audio can be shown with Restore hidden. Browser key actions are scoped to DJ workspace and are not global system hotkeys.
+Upload every file to GitHub Pages; use studio-34.html?v=34 if an older cache remains.
