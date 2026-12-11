@@ -1,3 +1,9 @@
+# 3.4.2 — PWA identity repair
+
+Upload all files to the SAME Audio Studio repository and deployment folder as before. Do not upload to Memories Studio. The manifest ID is permanently `/vibex-audio-studio-pwa` (resolved relative to the origin, not the repository path). Do not change this ID in future Audio Studio updates. The app start URL and scope remain relative to the manifest folder. New manifest filename avoids older cached manifests. Both manifests contain the same ID. Audio editor and DJ processing code is unchanged. Existing recovery keys remain unchanged.
+
+Before uninstalling the old conflicting app, export backups from both projects. Do not select delete browsing data: other apps under the same origin may share storage. If an old combined installation is still present, remove only that installation (keep site data), then reinstall Memories Studio from its own URL and Audio Studio from its own URL. If Memories Studio still uses a shared root ID, its developer should assign a different permanent ID such as `/vibex-memories-studio-pwa` in its own manifest. Do not upload Audio Studio files there. Verify the displayed version is 3.4.2. Browser installation itself must be tested on the target PC.
+
 # VibeX Audio Studio 2.6 — Mobile touch and landscape correction
 
 Upload every file from this ZIP to the existing GitHub Pages repository, replacing the previous copies. The header now shows **2.6** on mobile; use it to check that the updated build is loaded. Save a project backup before upgrading. On iOS, open the updated public URL in Safari, then use Share → Add to Home Screen. If a previously installed shortcut retains its old name, remove only that shortcut and recreate it after backing up the project. Both manifest names and the Apple home-screen title are `VibeX Audio Studio`; the OS may truncate the displayed label, and its Add to Home Screen dialog remains editable.
